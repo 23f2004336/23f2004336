@@ -64,7 +64,7 @@ The training data was clean stems from single songs. The test set was mashups of
 
 ## Your move
 
-<img src="game/board-0.svg" width="100%" alt="The current Connect Four board">
+<img src="game/board-1.svg" width="100%" alt="The current Connect Four board">
 
 <a href="https://github.com/23f2004336/23f2004336/issues/new?title=Connect+Four%3A+column+1&body=Press+the+green+button+to+drop+your+piece.+The+bot+answers+in+about+a+minute."><img src="game/drop-1.svg" width="100" alt="Drop in column 1"></a>
 <a href="https://github.com/23f2004336/23f2004336/issues/new?title=Connect+Four%3A+column+2&body=Press+the+green+button+to+drop+your+piece.+The+bot+answers+in+about+a+minute."><img src="game/drop-2.svg" width="100" alt="Drop in column 2"></a>

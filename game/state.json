@@ -1,1 +1,1 @@
-{"board": [[], [], [], [], [], [], []], "turn": 0, "last": [], "win": [], "result": "", "message": "", "tally": {"you": 0, "bot": 0, "draw": 0}}
+{"board": [[], [], [], [1, 2], [], [], []], "turn": 1, "last": [[3, 0], [3, 1]], "win": [], "result": "", "message": "@23f2004336 played 4, the bot played 4. Your turn.", "tally": {"you": 0, "bot": 0, "draw": 0}}
