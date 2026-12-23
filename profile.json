@@ -1,0 +1,34 @@
+{
+  "user": "23f2004336",
+  "hide": ["23f2004336", "LLM-AGENT"],
+  "name": "Shrishti Gupta",
+  "tagline": "Data Science at IIT Madras, looking for a first ML internship",
+  "typed": [
+    "I teach transformers to hear music.",
+    "I teach transformers to read Hinglish.",
+    "Then I look for where they break."
+  ],
+  "projects": [
+    {
+      "slug": "messy-mashup", "art": "equalizer", "title": "Messy Mashup",
+      "metric": "0.920", "label": "test Macro F1, top of 1,389",
+      "lines": ["Names the genre of noisy, mixed audio with", "an 86M-parameter spectrogram transformer."]
+    },
+    {
+      "slug": "hinglish-sentiment", "art": "climb", "title": "Hinglish Sentiment",
+      "metric": "0.624", "label": "Hinglish F1, up from 0.518",
+      "lines": ["Reads the mood of English and Hinglish text,", "and reports the hard slice on its own."]
+    },
+    {
+      "slug": "ecommerce", "art": "sessions", "title": "Purchase Value",
+      "metric": "116K", "label": "shopping sessions",
+      "lines": ["Predicts how much a session will spend,", "comparing tuned XGBoost with ensembles."]
+    },
+    {
+      "slug": "misconception-xray", "art": "scan", "title": "Misconception X-Ray",
+      "metric": "23", "label": "algebra misconceptions",
+      "lines": ["Finds the line where an algebra solution", "breaks, and why. Built with Claude Code."]
+    }
+  ],
+  "buttons": ["Portfolio", "LinkedIn", "Hugging Face", "Email"]
+}

@@ -1,0 +1,43 @@
+name: Play Connect Four
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'Connect Four:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Play the move
+        env:
+          # Passed as variables, never pasted into the script: anyone can write an issue title.
+          TITLE: ${{ github.event.issue.title }}
+          LOGIN: ${{ github.event.issue.user.login }}
+          ISSUE: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          saved=no
+          # If two people move at once, start again from the newest board.
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 scripts/game.py "$TITLE" "$LOGIN" > /tmp/reply.txt
+            git add game README.md
+            if git diff --cached --quiet; then saved=yes; break; fi
+            git commit -q -m "Connect Four move"
+            if git push -q origin HEAD:main; then saved=yes; break; fi
+            sleep $((attempt * 2))
+          done
+          [ "$saved" = yes ] || echo "The board was busy and your move was not saved. Please try again." > /tmp/reply.txt
+          echo "" >> /tmp/reply.txt
+          echo "[Back to the board](https://github.com/$GITHUB_REPOSITORY_OWNER)" >> /tmp/reply.txt
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file /tmp/reply.txt
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
